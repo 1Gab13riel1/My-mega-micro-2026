@@ -8,9 +8,19 @@ using TMPro;
 namespace TEAM_FROG{
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private Transform toppingPrefab;
-        [SerializeField] private Transform toppingSpawnPoint;
+        
+        [SerializeField] private Transform bottomBunPrefab;
+        [SerializeField] private Transform  meatPrefab;
+        [SerializeField] private Transform cheesePrefab;
+        [SerializeField] private Transform tomatoPrefab;
+        [SerializeField] private Transform lettucePrefab;
+        [SerializeField] private Transform topBunPrefab;
+        [SerializeField] private Transform plate;
         [SerializeField] private float toppingSpawnDelay = 0.4f; // Delay before spawning the next topping
+
+        private int currentToppingIndex = 0;
+
+        private Transform toppingPrefab;
 
         private Transform currentTopping = null;
         private Rigidbody2D currentToppingRB = null;
@@ -65,10 +75,39 @@ namespace TEAM_FROG{
 
         void SpawnTopping()
         {
-            currentTopping = Instantiate(toppingPrefab, toppingSpawnPoint.position, Quaternion.identity);
+            switch (currentToppingIndex)
+            {
+                case 0:
+                    toppingPrefab = bottomBunPrefab;
+                    break;
+                case 1:
+                    toppingPrefab = meatPrefab;
+                    break;
+                case 2:
+                    toppingPrefab = cheesePrefab;
+                    break;
+                case 3:
+                    toppingPrefab = tomatoPrefab;
+                    break;
+                case 4:
+                    toppingPrefab = lettucePrefab;
+                    break;
+                case 5:
+                    toppingPrefab = topBunPrefab;
+                    break;
+                default:
+                    Debug.Log("All toppings have been placed.");
+                    currentToppingIndex = 0; // Reset the index
+                    toppingPrefab = bottomBunPrefab; // No more toppings to spawn
+                    break;
+                    //return; // Exit the method if all toppings have been placed
+            }
+            
+            currentTopping = Instantiate(toppingPrefab, plate.position, Quaternion.identity);
             currentTopping.position = toppingSpawnPosition;
             currentToppingRB = currentTopping.GetComponent<Rigidbody2D>();
             toppingPlaced = false;
+            ++currentToppingIndex;
         }
     }
 }
