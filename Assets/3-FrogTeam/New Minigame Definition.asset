@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: New Minigame Definition
   m_EditorClassIdentifier: Assembly-CSharp::MinigameDefinition
   sceneName: 3-FrogTeam
-  gameTime: 0
+  gameTime: 15000
   instruction: 
   title: 
   creditsText: 
