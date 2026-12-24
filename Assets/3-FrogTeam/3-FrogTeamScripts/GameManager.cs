@@ -63,16 +63,12 @@ namespace TEAM_FROG{
             SpawnTopping();
 
             StartCoroutine(ConnectServices());
-
-            minigames = FindService<IMinigamesManager>();
-            SetUpAudio(FindService<IMinigameAudioManager>());
-            ApplyDifficulty();
         }
 
         private IEnumerator ConnectServices()
         {
             const float timeout = 2f;
-            float deadline = Time.unscaledDeltaTime + timeout;
+            float deadline = Time.unscaledTime + timeout;
             IMinigameAudioManager audioManager = null;
 
             while(true)
@@ -81,7 +77,7 @@ namespace TEAM_FROG{
                 audioManager ??= FindService<IMinigameAudioManager>();
 
                 bool foundBoth = minigames != null && audioManager != null;
-                if(foundBoth || Time.unscaledDeltaTime >= deadline) break;
+                if(foundBoth || Time.unscaledTime >= deadline) break;
 
                 yield return null;
             }
